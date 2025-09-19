@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LunaPath AI - Live Hazard Detection Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0f172a;
+            color: #fff;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+        .upload-box {
+            display: flex;
+            align-items: center;
+            border: 2px dashed #4ade80;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .upload-box img {
+            max-width: 150px;
+            margin-right: 20px;
+        }
+        .uploaded-image {
+            max-width: 100%;
+            margin-top: 20px;
+        }
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #1e293b;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+        footer div {
+            width: 30%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header style="background-color: #1e293b; padding: 20px; display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center;">
+            <img src="{{ url_for('static', filename='images/moon.png') }}" alt="LunaPath Logo" style="height: 40px; margin-right: 10px;">
+            <h2 style="color: #4ade80; margin: 0;">LunaPath AI</h2>
+        </div>
+        <nav>
+            <a href="#" style="color: #fff; margin-right: 20px; text-decoration: none;">Home</a>
+            <a href="#" style="color: #fff; margin-right: 20px; text-decoration: none;">Demo</a>
+            <a href="#" style="color: #fff; margin-right: 20px; text-decoration: none;">Features</a>
+            <a href="#" style="color: #fff; margin-right: 20px; text-decoration: none;">Team</a>
+            <a href="#" style="color: #fff; text-decoration: none;">Research</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>Live Hazard Detection Demo</h1>
+        <p>Upload a lunar terrain image and watch our AI system identify hazards and plan safe navigation paths in real-time.</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            <div class="upload-box">
+                <img src="{{ url_for('static', filename='R.png')}}" alt="Moon Image">
+                <div>
+                    <p>Drop your image here or click below</p>
+                    <input type="file" name="image" accept="image/*" required>
+                    <br><br>
+                    <button type="submit">Upload Image</button>
+                </div>
+            </div>
+        </form>
+
+        <h2>Terrain Analysis</h2>
+        {% if uploaded_image %}
+            <img src="{{ uploaded_image }}" class="uploaded-image" alt="Uploaded Terrain Image">
+            <p>Analysis result will appear here after processing...</p>
+        {% else %}
+            <p>Upload an image to begin analysis</p>
+        {% endif %}
+    </div>
+
+    <footer>
+        <div>
+            <h3>LunaPath AI</h3>
+            <p>Advanced AI-driven hazard detection and safe path planning for lunar rover missions. Ensuring mission success through intelligent terrain analysis.</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li>Home</li>
+                <li>Demo</li>
+                <li>Features</li>
+                <li>Team</li>
+                <li>Research</li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <p>Built for SIH 2024</p>
+            <p>Space Innovation Challenge</p>
+        </div>
+    </footer>
+
+    <p style="text-align: center; margin-top: 20px;">© 2024 LunaPath AI. Advancing lunar exploration through AI innovation.</p>
+</body>
+</html>

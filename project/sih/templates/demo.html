@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Live Hazard Detection Demo</h1>
+<p>Upload a lunar terrain image to see hazard analysis results in real-time.</p>
+
+<form id="uploadForm" enctype="multipart/form-data">
+    <div style="display: flex; align-items: flex-start; border: 2px dashed #4ade80; padding: 20px; margin-bottom: 20px;">
+        <img src="{{ url_for('static', filename='R.png') }}" alt="Moon Image" style="max-width: 150px; margin-right: 20px;">
+
+        <div style="flex:1;">
+            <!-- First: File input -->
+            <input type="file" id="imageInput" name="image" accept="image/*" required>
+            <br><br>
+
+            <!-- Second row: Upload button + progress bar -->
+            <div style="display:flex; align-items:center; gap:15px;">
+                <button type="submit">Upload Image</button>
+
+                <div id="progress-container" style="flex:1; max-width:250px; height:18px; background:#0c0c0c; border-radius:8px; overflow:hidden; border:1px solid #3b82f6;">
+                    <div id="progress-bar" style="height:100%; width:0%; background:linear-gradient(90deg, #2563eb, #3b82f6, #60a5fa); text-align:center; color:white; font-size:12px; line-height:18px; font-weight:bold; transition: width 0.1s linear;">
+                        0%
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<h2>Terrain Analysis</h2>
+<div id="result" style="margin-top:15px;">
+    {% if uploaded_image %}
+        <img src="{{ uploaded_image }}" style="max-width: 100%; border: 1px solid #4ade80; padding: 5px; margin-bottom:10px;" alt="Uploaded Terrain Image">
+        <p>{{ analysis_result }}</p>
+    {% else %}
+        <p>Upload an image to begin analysis.</p>
+    {% endif %}
+</div>
+
+<!-- JavaScript for AJAX upload with progress bar -->
+<script>
+document.getElementById("uploadForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const fileInput = document.getElementById("imageInput");
+    if (!fileInput.files.length) return;
+
+    const formData = new FormData();
+    formData.append("image", fileInput.files[0]);
+
+    const xhr = new XMLHttpRequest();
+    const progressBar = document.getElementById("progress-bar");
+    const resultDiv = document.getElementById("result");
+
+    // Reset bar
+    progressBar.style.width = "0%";
+    progressBar.textContent = "0%";
+
+    xhr.upload.addEventListener("progress", function(e) {
+        if (e.lengthComputable) {
+            const percent = Math.round((e.loaded / e.total) * 100);
+            progressBar.style.width = percent + "%";
+            progressBar.textContent = percent + "%";
+        }
+    });
+
+    xhr.onload = function() {
+        if (xhr.status === 200) {
+            resultDiv.innerHTML = xhr.responseText;
+            progressBar.style.width = "100%";
+            progressBar.textContent = "100%";
+        } else {
+            resultDiv.innerHTML = "<p style='color:red;'>Upload failed.</p>";
+        }
+    };
+
+    xhr.open("POST", "/demo", true);
+    xhr.setRequestHeader("X-Requested-With", "XMLHttpRequest");
+    xhr.send(formData);
+});
+</script>
+{% endblock %}

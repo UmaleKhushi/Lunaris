@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .image-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    justify-items: center;
+    padding: 20px;
+}
+
+.image-card {
+    background-color: #1e293b;
+    border-radius: 12px;
+    padding: 20px;
+    width: 250px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.image-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.image-card h3 {
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+.image-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0, 216, 255, 0.5);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1000px) {
+    .image-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .image-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<section class="image-showcase">
+    <h1 class="showcase-title">Innovators Behind the Code</h1>
+    <div class="image-grid">
+        <div class="image-card">
+            <img src="{{ url_for('static', filename='div.jpg') }}" alt="Divesh Kuthe">
+            <h3>Divesh Kuthe</h3>
+        </div>
+
+        <div class="image-card">
+            <img src="{{ url_for('static', filename='Elon-Musk.jpg') }}" alt="Elon Musk">
+            <h3>Elon Musk</h3>
+        </div>
+
+        <div class="image-card">
+            <img src="{{ url_for('static', filename='pm modi.jpg') }}" alt="PM Modi">
+            <h3>PM Modi</h3>
+        </div>
+
+        <div class="image-card">
+            <img src="{{ url_for('static', filename='meloni.jpg') }}" alt="Meloni">
+            <h3>Meloni</h3>
+        </div>
+
+        <div class="image-card">
+            <img src="{{ url_for('static', filename='bill gates.webp') }}" alt="Lunar Image 1">
+            <h3>Bill Gates</h3>
+        </div>
+
+        <div class="image-card">
+            <img src="{{ url_for('static', filename='lunar2.jpg') }}" alt="Lunar Image 2">
+            <h3>Lunar Valleys</h3>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
